@@ -62,7 +62,6 @@ def _cookies_from_entry(entry: ConfigEntry) -> dict[str, str]:
 
 
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
-    async_register_llm(hass)
     hass.http.register_view(ChzzkChannelsView(hass))
     return True
 
@@ -116,6 +115,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     _prune_orphan_devices(hass, entry, {*coordinators, *category_coordinators})
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    async_register_llm(hass, entry)
     entry.async_on_unload(entry.add_update_listener(_async_options_updated))
     return True
 
