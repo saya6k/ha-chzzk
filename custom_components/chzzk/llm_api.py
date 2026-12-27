@@ -16,10 +16,11 @@ integration is already loaded and the import is a cache hit.
 
 from __future__ import annotations
 
+from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import llm
 
-from .const import DOMAIN, LLM_API_ID
+from .const import LLM_API_ID
 
 
 class ChzzkLLMAPI(llm.API):
@@ -48,9 +49,6 @@ class ChzzkLLMAPI(llm.API):
         )
 
 
-def async_register(hass: HomeAssistant) -> None:
-    """Register the API once, idempotently."""
-    if hass.data.get(f"{DOMAIN}_llm_registered"):
-        return
-    llm.async_register_api(hass, ChzzkLLMAPI(hass))
-    hass.data[f"{DOMAIN}_llm_registered"] = True
+def async_register(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    """Register the API for as long as the config entry is loaded."""
+    entry.async_on_unload(llm.async_register_api(hass, ChzzkLLMAPI(hass)))
