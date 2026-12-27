@@ -37,6 +37,10 @@ data:
 
 미디어 ID는 치지직 URL과 같은 형태입니다: `chzzk.naver.com/live/<channel_id>` → `media-source://chzzk/live/<channel_id>`, `chzzk.naver.com/video/<video_no>` → `media-source://chzzk/video/<video_no>` (`media_content_type: video`). 구성하지 않은 채널·동영상도 재생할 수 있습니다.
 
+웹 주소를 그대로 붙여도 됩니다: `media-source://chzzk/https://chzzk.naver.com/live/<channel_id>`.
+
+Kodi에서 라이브를 재생하려면 [Kodi용 치지직 애드온](https://github.com/saya6k/kodi-extras)(`plugin.video.chzzk` 0.8.3 이상)이 설치되어 있어야 합니다. Kodi 기본 재생기가 치지직 라이브를 열지 못하기 때문입니다. 이렇게 재생하면 방송 제목과 채팅은 나오지 않습니다.
+
 재생 URL은 재생 시점에 Chzzk에서 받아오므로 항상 새로 서명된 주소가 사용됩니다. 성인 전용 채널·동영상은 로그인 쿠키가 필요합니다.
 
 ## LLM API

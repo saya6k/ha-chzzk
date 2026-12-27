@@ -37,6 +37,10 @@ data:
 
 Media ids mirror chzzk.naver.com URLs: `chzzk.naver.com/live/<channel_id>` → `media-source://chzzk/live/<channel_id>`, `chzzk.naver.com/video/<video_no>` → `media-source://chzzk/video/<video_no>` (with `media_content_type: video`). Any channel or video works here, not only configured ones.
 
+The web address also works as is: `media-source://chzzk/https://chzzk.naver.com/live/<channel_id>`.
+
+On Kodi, live streams need the [Chzzk add-on for Kodi](https://github.com/saya6k/kodi-extras) (`plugin.video.chzzk` 0.8.3 or later) installed, because Kodi's own player cannot open them. They play without the broadcast title and chat.
+
 Playback URLs are fetched from Chzzk when playback starts, so they're always freshly signed. Adult-only channels and videos need the login cookies.
 
 ## LLM API

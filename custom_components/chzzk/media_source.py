@@ -6,9 +6,13 @@ Identifiers mirror chzzk.naver.com paths:
   on air, followed by its latest videos.
 * ``live/<channel_id>`` — the channel's live stream.
 * ``video/<video_no>`` — one video (replay or upload).
+
+The last two may also be given as the full web address.
 """
 
 from __future__ import annotations
+
+import re
 
 from homeassistant.components.media_player import BrowseError, MediaClass, MediaType
 from homeassistant.components.media_source import (
@@ -31,6 +35,10 @@ from .api import (
 from .const import DEFAULT_NAME, DOMAIN
 from .coordinator import ChzzkCoordinator
 
+_WEB_URL_RE = re.compile(
+    r"^(?:https?://)?(?:www\.|m\.)?chzzk\.naver\.com/", re.IGNORECASE
+)
+
 
 async def async_get_media_source(hass: HomeAssistant) -> ChzzkMediaSource:
     return ChzzkMediaSource(hass)
@@ -52,7 +60,10 @@ class ChzzkMediaSource(MediaSource):
         return self.hass.data.get(DOMAIN, {}).get("client")
 
     async def async_resolve_media(self, item: MediaSourceItem) -> PlayMedia:
-        kind, _, value = item.identifier.partition("/")
+        identifier, is_web_url = _WEB_URL_RE.subn("", item.identifier.strip(), count=1)
+        if is_web_url:
+            identifier = re.split(r"[?#]", identifier, maxsplit=1)[0].rstrip("/")
+        kind, _, value = identifier.partition("/")
         client = self._client()
         if client is None:
             raise Unresolvable("Chzzk is not loaded")
