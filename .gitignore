@@ -15,6 +15,7 @@
 !/.gitignore
 !/LICENSE
 !/README.md
+!/README.ko.md
 !/hacs.json
 !/zensical.en.toml
 !/zensical.ko.toml
